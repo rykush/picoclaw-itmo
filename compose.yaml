@@ -1,0 +1,43 @@
+name: picoclaw-itmo
+services:
+  agent:
+    # setup.sh builds the local image from the pinned base in Dockerfile.monitor.
+    image: ${PICO_IMAGE:?Run setup.sh first}
+    container_name: picoclaw-itmo
+    user: "${PICO_UID:?}:${PICO_GID:?}"
+    entrypoint: ["picoclaw"]
+    command: ["gateway"]
+    environment:
+      HOME: /data
+      PICOCLAW_HOME: /data
+      PICOCLAW_CONFIG: /data/config.json
+      TZ: Europe/Moscow
+    working_dir: /data/workspace
+    volumes:
+      - ./data:/data
+      - ./workspace/skills/site-monitor:/data/workspace/skills/site-monitor:ro
+    restart: unless-stopped
+    init: true
+    read_only: true
+    tmpfs:
+      - /tmp:rw,noexec,nosuid,nodev,size=64m,mode=1777
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    mem_limit: 768m
+    cpus: 1.0
+    pids_limit: 128
+    # No published ports or Docker socket, and no host home mounts.
+    networks: [lab]
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+    healthcheck:
+      disable: true
+networks:
+  lab:
+    name: picoclaw-itmo-net
+    driver: bridge
+    driver_opts:
+      com.docker.network.bridge.name: picoitmo0

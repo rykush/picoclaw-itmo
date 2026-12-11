@@ -1,0 +1,12 @@
+# Dedicated lab bridge only. Does not change SSH or other Docker networks.
+table inet pico_itmo_guard {
+  chain input {
+    type filter hook input priority -150; policy accept;
+    iifname "picoitmo0" counter drop
+  }
+  chain forward {
+    type filter hook forward priority -150; policy accept;
+    iifname "picoitmo0" meta nfproto ipv6 counter drop
+    iifname "picoitmo0" ip daddr { 0.0.0.0/8, 10.0.0.0/8, 100.64.0.0/10, 127.0.0.0/8, 169.254.0.0/16, 172.16.0.0/12, 192.168.0.0/16, 224.0.0.0/4, 240.0.0.0/4 } counter drop
+  }
+}

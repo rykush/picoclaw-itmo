@@ -1,0 +1,11 @@
+.git
+.env*
+data/
+evidence/
+logs/
+secrets/
+backups/
+workspace/memory/
+workspace/USER.md
+*.zip
+*.log

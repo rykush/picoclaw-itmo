@@ -1,0 +1,29 @@
+.env
+data/
+evidence/
+__pycache__/
+*.zip
+
+# Credentials and private runtime data
+.env
+.env.*
+data/
+evidence/
+logs/
+secrets/
+backups/
+*.log
+*.zip
+*.tar.gz
+*.key
+*.pem
+*.pyc
+__pycache__/
+config.json
+monitor-results.jsonl
+research-summary.md
+
+# Private agent memory and user profile
+workspace/memory/
+workspace/USER.md
+.env.original
